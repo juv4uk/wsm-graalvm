@@ -1,16 +1,18 @@
 # ЛІЦЕНЗІЯ ТА ПОХОДЖЕННЯ — ОБОВ'ЯЗКОВО ДЛЯ АГЕНТІВ
 
+Класифікуй кожен матеріал як OWNER_ORIGINAL / THIRD_PARTY / MIXED / NOT_VERIFIED. GitHub owner, назва репозиторію, fork/import або наявність файла не доводять авторства чи права на перелiцензування.
+
 Наш підтверджений оригінальний авторський внесок — під ВОЛЬНІСТЮ; чужа робота — під її власною ліцензією/умовами. Кореневий LICENSE не перелицензовує автоматично upstream-код, форки, vendor, submodules, бібліотеки, залежності, датасети, книги, переклади, моделі, ваги або медіа.
 
-**Єдина міжрепозиторна політика та повні правила застосування:** [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md).
+**Єдина міжрепозиторна політика та повні правила застосування:** [VOLNOST-AND-AUTHORSHIP.md](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md).
 
-Прочитай [міжрепозиторну політику ВОЛЬНОСТІ](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/VOLNOST-AND-AUTHORSHIP.md) і [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md).
+Прочитай [міжрепозиторну політику ВОЛЬНОСТІ](https://github.com/juv4uk/pravda/blob/master/docs/LICENSING-POLICY.md) і [реєстр provenance](https://github.com/juv4uk/ecosystem/blob/master/docs/policy/REPOSITORIES-LICENSE-AUDIT.md).
 
 **Переваги ВОЛЬНОСТІ:** свобода користування/вивчення/зміни/творення; взаємність волі; симетрія автора й користувача; відмова від влади над наступником; більше можливостей, менше залежності; простий людський виклад. Це цінності, не нові юридичні гарантії.
 
 Не називай ВОЛЬНІСТЬ MIT/GPL/Apache, copyleft, public domain, OSI-approved або стандартним SPDX ID (`LicenseRef-Volnist` — власний LicenseRef). Не домислюй патент, warranties, liability, termination, sublicensing, source disclosure, share-alike або галузеві обмеження; не перенось архівні VEPL/HFL-пункти у чинний LICENSE.
 
-Не змінюй LICENSE/VOLNOST.md без прямого рішення власника. Зберігай чужі LICENSE, copyright, SPDX, NOTICE та provenance. Перед копіюванням перевір origin, автора, commit, умови та scope; невідоме = `BLOCKED / ASK-OWNER`.
+Не змінюй LICENSE/VOLNOST.md без прямого рішення власника. Зберігай чужі LICENSE, copyright, SPDX, NOTICE та provenance. Перед копіюванням перевір origin, автора, commit, умови та scope; невідоме = `NOT_VERIFIED / BLOCKED / ASK-OWNER`. Зовнішні внески й AI/service-generated результати не стають нашими автоматично: перевір умови джерела й право на ліцензування.
 
 
 
