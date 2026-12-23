@@ -19,6 +19,8 @@
 
 # wsm-graalvm
 
+**Автор · Author:** [AHAPXICT](https://github.com/juv4uk)
+
 **WSM / my-lisp на GraalVM Truffle — субстратний свідок, не головний рантайм.**  
 **WSM / my-lisp on GraalVM Truffle — a substrate witness, not the semantic authority.**
 
@@ -171,6 +173,10 @@ Reference/digest дані фіксують, проти якої версії `my
 
 
 ## Ліцензія та походження
+
+**Авторство.** Авторська робота в цьому репозиторії є виключно роботою AHAPXICT. Автор не дозволяє применшувати його внесок у розвиток наук і технологій або приписувати його роботу машині чи іншій людині.
+
+**Authorship.** The authored work in this repository is solely the work of AHAPXICT. The author does not permit belittling this contribution to science and technology, or attributing the work to a machine or to another person.
 
 Під ВОЛЬНОСТЯМИ — лише підтверджений оригінальний авторський внесок, на який автор має права ([LICENSE](LICENSE)). Чужі твори, upstream-код, форки, vendor, submodule, залежності, тексти, дані, моделі та медіа зберігають власні ліцензії, attribution і NOTICE. Кореневий LICENSE не перелицензовує автоматично все дерево.
 
