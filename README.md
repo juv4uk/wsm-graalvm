@@ -21,6 +21,8 @@
 
 **Автор · Author:** [AHAPXICT](https://github.com/juv4uk)
 
+> **Виправлення атрибуції · Attribution correction:** Машина або програмний інструмент не визнаються автором чи співавтором; докладна декларація й аудит історичних записів — [AUTHORSHIP-CORRECTION.md](AUTHORSHIP-CORRECTION.md).
+
 **WSM / my-lisp на GraalVM Truffle — субстратний свідок, не головний рантайм.**  
 **WSM / my-lisp on GraalVM Truffle — a substrate witness, not the semantic authority.**
 
