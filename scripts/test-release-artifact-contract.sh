@@ -31,7 +31,7 @@ grep -Fq "my-lisp-commit: $PIN" "$TMP/release/RELEASE.txt"
 grep -Fq "semantic-authority: external/sens@$PIN" "$TMP/release/RELEASE.txt"
 grep -Fqx "$PIN" "$TMP/release/MY_LISP_PIN.txt"
 grep -Fq 'Package: wsm-graalvm' "$REPO/scripts/package-deb.sh"
-grep -Fq 'License:        WSM-VOLNIST' "$REPO/scripts/package-rpm.sh"
+grep -Fq 'License:        LicenseRef-VOLNOSTI' "$REPO/scripts/package-rpm.sh"
 grep -Fq 'bootstrap: canon -> macro -> core -> user Lisp' "$TMP/release/RELEASE.txt"
 
 printf 'release-contract-smoke-native\n' > "$TMP/native"

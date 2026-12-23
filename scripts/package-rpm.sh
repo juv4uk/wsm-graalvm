@@ -20,7 +20,7 @@ Name:           wsm-graalvm
 Version:        $PKG_VERSION
 Release:        1
 Summary:        WSM Lisp runtime on GraalVM
-License:        WSM-VOLNIST
+License:        LicenseRef-VOLNOSTI
 BuildArch:      x86_64
 Requires:       bash, coreutils, glibc, zlib
 
