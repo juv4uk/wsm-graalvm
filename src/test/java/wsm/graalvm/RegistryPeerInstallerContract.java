@@ -40,7 +40,10 @@ public final class RegistryPeerInstallerContract {
 
         GlobalBindings globals = new GlobalBindings();
         Object liveValue = new Object();
-        globals.define(en, liveValue);
+        new WsmNode.GlobalDefineNode(
+                en, id, new WsmNode.ConstantNode(liveValue), globals).executeGeneric(null);
+        require(globals.isBound(id), "top-level DEFINE must bind exact SID immediately");
+        require(globals.lookup(id) == liveValue, "top-level DEFINE must bind the exact live object");
 
         Set<Sid8> peers =
                 RegistryPeerInstaller.materializeBoundValuePeers(registry, globals);

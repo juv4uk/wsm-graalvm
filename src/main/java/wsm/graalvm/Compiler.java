@@ -180,7 +180,7 @@ public final class Compiler {
                     compileAll(args, scope));
         }
 
-        if (id != null && !isSpecial(id)) {
+        if (id != null && !isSpecial(id) && !ID_01001101.equals(id)) {
             return new WsmNode.CallNode(
                     new WsmNode.SemanticIdReadNode(id, globals),
                     compileAll(args, scope));
@@ -279,6 +279,7 @@ public final class Compiler {
             globals.declare(name);
             return new WsmNode.GlobalDefineNode(
                     name,
+                    registry.semanticIdForToken(name),
                     compile(args.get(1), scope),
                     globals);
         }
