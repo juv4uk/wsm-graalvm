@@ -48,6 +48,8 @@ public final class RegistryPeerInstallerContract {
         require(peers.contains(id), "materializer did not report semantic " + id);
         require(globals.lookup(en) == liveValue, "source binding changed during materialization");
         require(globals.lookup(uk) == liveValue, "UK peer did not receive exact live object");
+        require(globals.isBound(id), "semantic identity has no live-value binding");
+        require(globals.lookup(id) == liveValue, "SID did not resolve to the exact live object");
 
         // Snapshot law: a later ordinary shadow of one spelling does not
         // retarget the already-materialized peer.
@@ -55,6 +57,7 @@ public final class RegistryPeerInstallerContract {
         globals.define(uk, laterShadow);
         require(globals.lookup(uk) == laterShadow, "later UK shadow did not take effect");
         require(globals.lookup(en) == liveValue, "later UK shadow retargeted EN peer");
+        require(globals.lookup(id) == liveValue, "later surface shadow retargeted the semantic identity");
 
         // Exact SID 00001010 macro installation uses the same peer machinery.
         GlobalBindings macroGlobals = new GlobalBindings();

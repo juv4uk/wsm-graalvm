@@ -22,12 +22,6 @@ final class RegistryPeerInstaller {
         CanonRegistry.Row row = registry.row(semanticId);
         LinkedHashSet<String> peers = new LinkedHashSet<>();
 
-        if (liveValue instanceof GlobalBindings.MacroValue macro) {
-            // The exact semantic identity is the macro key. Human surfaces
-            // are boundary aliases only; the bare SID never becomes a String binding.
-            globals.defineMacro(semanticId, macro);
-        }
-
         for (String spelling : row.surfaces().values()) {
             if (spelling == null || spelling.isBlank() || semanticId.matchesBareToken(spelling)) {
                 continue;
@@ -63,6 +57,13 @@ final class RegistryPeerInstaller {
                     globals.defineMacro(spelling, macro);
                 }
             }
+        }
+
+        // Preserve the same live object under the exact semantic identity.
+        // A bare SID never becomes a String-keyed spelling binding.
+        globals.define(semanticId, liveValue);
+        if (liveValue instanceof GlobalBindings.MacroValue macro) {
+            globals.defineMacro(semanticId, macro);
         }
 
         return Set.copyOf(peers);

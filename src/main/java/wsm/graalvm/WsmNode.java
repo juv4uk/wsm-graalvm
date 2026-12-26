@@ -131,6 +131,21 @@ public abstract class WsmNode extends com.oracle.truffle.api.nodes.Node {
         }
     }
 
+    /** Read a live top-level Lisp binding by its exact semantic identity. */
+    public static final class GlobalReadByIdNode extends WsmNode {
+        private final Sid8 id;
+        private final GlobalBindings globals;
+
+        GlobalReadByIdNode(Sid8 id, GlobalBindings globals) {
+            this.id = id;
+            this.globals = globals;
+        }
+
+        @Override public Object executeGeneric(VirtualFrame frame) {
+            return globals.lookup(id);
+        }
+    }
+
     /** Define/mutate a slot in the current lexical frame. */
     @NodeInfo(shortName = "bind-local")
     public static final class LocalDefineNode extends WsmNode {

@@ -82,6 +82,9 @@ public final class Compiler {
             if (SemanticMechanismTable.supports(id)) {
                 return new WsmNode.ConstantNode(new Value.SemanticRef(id));
             }
+            if (globals.isBound(id)) {
+                return new WsmNode.GlobalReadByIdNode(id, globals);
+            }
             throw new WsmError(
                     WsmError.Kind.INVALID_FORM,
                     "reserved SID has no substrate mechanism: " + id);
@@ -102,6 +105,9 @@ public final class Compiler {
                 throw new WsmError(
                         WsmError.Kind.INVALID_FORM,
                         "special form is syntax-only: " + id);
+            }
+            if (globals.isBound(id)) {
+                return new WsmNode.GlobalReadByIdNode(id, globals);
             }
             // Preserve upstream semantic identity through compilation even
             // when this substrate has not materialized its mechanism yet.
@@ -174,6 +180,12 @@ public final class Compiler {
         if (scope.resolveLocal(spelling) != null || globals.isDeclared(spelling)) {
             return new WsmNode.CallNode(
                     symbolNode(spelling, scope),
+                    compileAll(args, scope));
+        }
+
+        if (id != null && globals.isBound(id)) {
+            return new WsmNode.CallNode(
+                    new WsmNode.GlobalReadByIdNode(id, globals),
                     compileAll(args, scope));
         }
 

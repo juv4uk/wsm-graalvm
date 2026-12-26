@@ -14,6 +14,7 @@ import java.util.Set;
  */
 final class GlobalBindings {
     private final Map<String, Object> values = new HashMap<>();
+    private final Map<Sid8, Object> valuesById = new HashMap<>();
     private final Map<String, MacroValue> macros = new HashMap<>();
     private final Map<Sid8, MacroValue> macrosById = new HashMap<>();
     private final Set<String> declared = new HashSet<>();
@@ -65,6 +66,29 @@ final class GlobalBindings {
                     "unbound symbol: " + name);
         }
         return values.get(name);
+    }
+
+    /** Bind one live Lisp value to its exact registry identity, without a spelling key. */
+    void define(Sid8 id, Object value) {
+        Object existing = valuesById.putIfAbsent(id, value);
+        if (existing != null && existing != value) {
+            throw new WsmError(
+                    WsmError.Kind.INVALID_FORM,
+                    "semantic identity already bound to a different live value: " + id);
+        }
+    }
+
+    boolean isBound(Sid8 id) {
+        return valuesById.containsKey(id);
+    }
+
+    Object lookup(Sid8 id) {
+        if (!valuesById.containsKey(id)) {
+            throw new WsmError(
+                    WsmError.Kind.UNKNOWN_SYMBOL,
+                    "unbound semantic identity: " + id);
+        }
+        return valuesById.get(id);
     }
 
     void defineMacro(String name, MacroValue macro) {
