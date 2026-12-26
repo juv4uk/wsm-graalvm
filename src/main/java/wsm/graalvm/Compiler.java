@@ -106,12 +106,9 @@ public final class Compiler {
                         WsmError.Kind.INVALID_FORM,
                         "special form is syntax-only: " + id);
             }
-            if (globals.isBound(id)) {
-                return new WsmNode.GlobalReadByIdNode(id, globals);
-            }
-            // Preserve upstream semantic identity through compilation even
-            // when this substrate has not materialized its mechanism yet.
-            return new WsmNode.ConstantNode(new Value.SemanticRef(id));
+            // Resolve at execution: an authority source can bind this value
+            // after the containing Lisp body has already been compiled.
+            return new WsmNode.SemanticIdReadNode(id, globals);
         }
 
         return new WsmNode.GlobalReadNode(spelling, globals);
@@ -183,9 +180,9 @@ public final class Compiler {
                     compileAll(args, scope));
         }
 
-        if (id != null && globals.isBound(id)) {
+        if (id != null && !isSpecial(id)) {
             return new WsmNode.CallNode(
-                    new WsmNode.GlobalReadByIdNode(id, globals),
+                    new WsmNode.SemanticIdReadNode(id, globals),
                     compileAll(args, scope));
         }
 

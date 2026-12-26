@@ -146,6 +146,23 @@ public abstract class WsmNode extends com.oracle.truffle.api.nodes.Node {
         }
     }
 
+    /** Resolve a SID at execution time, after pinned Lisp bindings are materialized. */
+    public static final class SemanticIdReadNode extends WsmNode {
+        private final Sid8 id;
+        private final GlobalBindings globals;
+
+        SemanticIdReadNode(Sid8 id, GlobalBindings globals) {
+            this.id = id;
+            this.globals = globals;
+        }
+
+        @Override public Object executeGeneric(VirtualFrame frame) {
+            return globals.isBound(id)
+                    ? globals.lookup(id)
+                    : new Value.SemanticRef(id);
+        }
+    }
+
     /** Define/mutate a slot in the current lexical frame. */
     @NodeInfo(shortName = "bind-local")
     public static final class LocalDefineNode extends WsmNode {

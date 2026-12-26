@@ -73,6 +73,12 @@ public final class LetRawExpansionContract {
                 "unexpected pinned let expansion: " + printed);
 
         Compiler compiler = new Compiler(context.registry(), null, context.globals());
+        Object mapValue = compiler.compile(
+                Value.symbol(Sid8.bits(0,0,1,1,0,1,1,1).toString()), compiler.root())
+                .executeGeneric(null);
+        require(mapValue instanceof WsmFunc,
+                "first-class bare map SID must resolve to its Lisp-owned live value");
+
         WsmNode compiled = compiler.compile(expanded, compiler.root());
         Object result = compiled.executeGeneric(null);
         require(
