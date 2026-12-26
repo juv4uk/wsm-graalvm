@@ -190,14 +190,11 @@ public abstract class WsmNode extends com.oracle.truffle.api.nodes.Node {
     @NodeInfo(shortName = "bind-global")
     public static final class GlobalDefineNode extends WsmNode {
         private final String name;
-        private final Sid8 semanticId;
         @Child private WsmNode value;
         private final GlobalBindings globals;
 
-        GlobalDefineNode(
-                String name, Sid8 semanticId, WsmNode value, GlobalBindings globals) {
+        GlobalDefineNode(String name, WsmNode value, GlobalBindings globals) {
             this.name = name;
-            this.semanticId = semanticId;
             this.value = value;
             this.globals = globals;
         }
@@ -205,16 +202,11 @@ public abstract class WsmNode extends com.oracle.truffle.api.nodes.Node {
         @Override public Object executeGeneric(VirtualFrame frame) {
             Object v = value.executeGeneric(frame);
             globals.define(name, v);
-            if (semanticId != null) {
-                globals.define(semanticId, v);
-            }
             // Lisp-owned defmacro expands to (define name (make-macro ...)).
-            // Register the resulting MacroValue by spelling and exact identity.
+            // Register the resulting MacroValue for macro dispatch; expansion
+            // semantics remain entirely in the Lisp closure that produced it.
             if (v instanceof GlobalBindings.MacroValue macro) {
                 globals.defineMacro(name, macro);
-                if (semanticId != null) {
-                    globals.defineMacro(semanticId, macro);
-                }
             }
             return v;
         }

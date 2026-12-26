@@ -279,7 +279,6 @@ public final class Compiler {
             globals.declare(name);
             return new WsmNode.GlobalDefineNode(
                     name,
-                    registry.semanticIdForToken(name),
                     compile(args.get(1), scope),
                     globals);
         }
